@@ -1,0 +1,61 @@
+{
+ "comment": "Time-anchored FreshQA: same 300 TEST questions as freshqa_main (seed 7). Every run tells the model today's date is 2026-04-21 (the date the gold answers are valid for). fqa-date-* reuse the normal, uncapped Serper cache (0 credits); fqa-asof-serper-* cap Google results to pages dated before 2026-04-21 (300 credits, fetched once by the haiku run).",
+ "defaults": {
+  "dataset": "freshqa",
+  "n": 300,
+  "seed": 7,
+  "split": "TEST",
+  "judge_model": "sonnet46",
+  "workers": 6,
+  "semantic": false,
+  "as_of": "2026-04-21"
+ },
+ "runs": [
+  {
+   "name": "fqa-asof-closed-haiku",
+   "mode": "closed",
+   "model": "haiku45"
+  },
+  {
+   "name": "fqa-date-serper-d10-haiku",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-fqa-serper.sqlite"
+  },
+  {
+   "name": "fqa-asof-serper-d10-haiku",
+   "model": "haiku45",
+   "providers": [
+    "serper@2026-04-21"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-fqa-serper-asof.sqlite"
+  },
+  {
+   "name": "fqa-asof-closed-novalite",
+   "mode": "closed",
+   "model": "nova-lite"
+  },
+  {
+   "name": "fqa-date-serper-d10-novalite",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-fqa-serper.sqlite"
+  },
+  {
+   "name": "fqa-asof-serper-d10-novalite",
+   "model": "nova-lite",
+   "providers": [
+    "serper@2026-04-21"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-fqa-serper-asof.sqlite"
+  }
+ ]
+}

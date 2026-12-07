@@ -1,0 +1,77 @@
+{
+ "comment": "hotpotqa main: n=300 seed 7; Serper d10 fetched once, d6/d2 and the second model served from cache.",
+ "defaults": {
+  "dataset": "hotpotqa",
+  "n": 300,
+  "seed": 7,
+  "judge_model": "sonnet46",
+  "workers": 6,
+  "semantic": false
+ },
+ "runs": [
+  {
+   "name": "hqa-closed-haiku",
+   "mode": "closed",
+   "model": "haiku45"
+  },
+  {
+   "name": "hqa-closed-novalite",
+   "mode": "closed",
+   "model": "nova-lite"
+  },
+  {
+   "name": "hqa-serper-d10-haiku",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa-serper-d6-haiku",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "depth": 6,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa-serper-d2-haiku",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "depth": 2,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa-serper-d10-novalite",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa-serper-d6-novalite",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "depth": 6,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa-serper-d2-novalite",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "depth": 2,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  }
+ ]
+}

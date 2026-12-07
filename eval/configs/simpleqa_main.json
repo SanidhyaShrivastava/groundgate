@@ -1,0 +1,17 @@
+{
+  "comment": "SimpleQA main: n=300 seed 7. Serper d10 fetches once (cold); d6/d2 and the second model are served from the shared cache (warm). Wikipedia paced at its anonymous limit. Semantic cache off for depth comparisons.",
+  "defaults": {"dataset": "simpleqa", "n": 300, "seed": 7, "judge_model": "sonnet46", "workers": 6, "semantic": false},
+  "runs": [
+    {"name": "sqa-closed-haiku", "mode": "closed", "model": "haiku45"},
+    {"name": "sqa-closed-novalite", "mode": "closed", "model": "nova-lite"},
+    {"name": "sqa-serper-d10-haiku", "model": "haiku45", "providers": ["serper"], "depth": 10, "cache_path": "data/cache-sqa-serper.sqlite"},
+    {"name": "sqa-serper-d6-haiku", "model": "haiku45", "providers": ["serper"], "depth": 6, "cache_path": "data/cache-sqa-serper.sqlite"},
+    {"name": "sqa-serper-d2-haiku", "model": "haiku45", "providers": ["serper"], "depth": 2, "cache_path": "data/cache-sqa-serper.sqlite"},
+    {"name": "sqa-serper-d10-novalite", "model": "nova-lite", "providers": ["serper"], "depth": 10, "cache_path": "data/cache-sqa-serper.sqlite"},
+    {"name": "sqa-serper-d6-novalite", "model": "nova-lite", "providers": ["serper"], "depth": 6, "cache_path": "data/cache-sqa-serper.sqlite"},
+    {"name": "sqa-serper-d2-novalite", "model": "nova-lite", "providers": ["serper"], "depth": 2, "cache_path": "data/cache-sqa-serper.sqlite"},
+    {"name": "sqa-wiki-d10-haiku", "model": "haiku45", "providers": ["wikipedia"], "depth": 10, "cache_path": "data/cache-sqa-wiki.sqlite", "search_timeout_s": 40},
+    {"name": "sqa-wiki-d6-haiku", "model": "haiku45", "providers": ["wikipedia"], "depth": 6, "cache_path": "data/cache-sqa-wiki.sqlite"},
+    {"name": "sqa-wiki-d2-haiku", "model": "haiku45", "providers": ["wikipedia"], "depth": 2, "cache_path": "data/cache-sqa-wiki.sqlite"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source": "AWS Price List API (public offer files AmazonBedrock + AmazonBedrockFoundationModels, us-east-1, on-demand, regional), fetched 2026-12-06",
+  "note": "USD per 1M tokens. Runs use 'us.' cross-region inference profiles; check that their price equals the regional price before quoting $ figures. Token counts in results are exact.",
+  "models": {
+    "us.anthropic.claude-haiku-4-5-20251001-v1:0": {"input_per_m": 1.10, "output_per_m": 5.50},
+    "us.anthropic.claude-sonnet-4-6": {"input_per_m": 3.30, "output_per_m": 16.50},
+    "us.amazon.nova-micro-v1:0": {"input_per_m": 0.035, "output_per_m": 0.14},
+    "us.amazon.nova-lite-v1:0": {"input_per_m": 0.06, "output_per_m": 0.24},
+    "us.meta.llama3-3-70b-instruct-v1:0": {"input_per_m": 0.72, "output_per_m": 0.72},
+    "amazon.titan-embed-text-v2:0": {"input_per_m": 0.02, "output_per_m": 0.0}
+  }
+}

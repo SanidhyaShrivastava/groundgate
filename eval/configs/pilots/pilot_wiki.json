@@ -1,0 +1,11 @@
+{
+  "comment": "Pilot v3: SimpleQA n=50, Wikipedia only (SearxNG upstream engines block at eval volume). d10 runs first; its cached results serve d2/d6 (deeper entries serve shallower requests). Semantic cache off for the depth comparison.",
+  "defaults": {"dataset": "simpleqa", "n": 50, "seed": 7, "model": "haiku45", "judge_model": "sonnet46", "workers": 6,
+               "semantic": false, "cache_path": "data/cache-pilot.sqlite"},
+  "runs": [
+    {"name": "pilot3-sqa-closed-haiku", "mode": "closed"},
+    {"name": "pilot3-sqa-wiki-d10-haiku", "providers": ["wikipedia"], "depth": 10},
+    {"name": "pilot3-sqa-wiki-d6-haiku", "providers": ["wikipedia"], "depth": 6},
+    {"name": "pilot3-sqa-wiki-d2-haiku", "providers": ["wikipedia"], "depth": 2}
+  ]
+}

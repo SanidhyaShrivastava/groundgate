@@ -1,0 +1,74 @@
+{
+ "comment": "Premise-aware contract: identical to the main d10 runs (seed 7, n=300, cached Serper evidence) except that the contract also allows 'False premise: <correction>'. SimpleQA/HotpotQA are controls for false-premise claims on ordinary questions. Run with GROUNDGATE_SERPER_MAX_CALLS=0 (cache only).",
+ "defaults": {
+  "n": 300,
+  "seed": 7,
+  "split": "TEST",
+  "judge_model": "sonnet46",
+  "workers": 6,
+  "semantic": false,
+  "premise_form": true
+ },
+ "runs": [
+  {
+   "name": "fqa-premise-serper-d10-haiku",
+   "dataset": "freshqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-fqa-serper.sqlite"
+  },
+  {
+   "name": "fqa-premise-serper-d10-novalite",
+   "dataset": "freshqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-fqa-serper.sqlite"
+  },
+  {
+   "name": "sqa-premise-serper-d10-haiku",
+   "dataset": "simpleqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa-premise-serper-d10-novalite",
+   "dataset": "simpleqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "hqa-premise-serper-d10-haiku",
+   "dataset": "hotpotqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa-premise-serper-d10-novalite",
+   "dataset": "hotpotqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "depth": 10,
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  }
+ ]
+}

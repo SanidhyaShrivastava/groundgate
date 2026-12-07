@@ -1,0 +1,11 @@
+# SearxNG config for groundgate: local-only instance with the JSON API enabled.
+use_default_settings: true
+server:
+  bind_address: "0.0.0.0"
+  limiter: false          # local eval traffic only; not exposed beyond localhost
+  image_proxy: false
+search:
+  safe_search: 0
+  formats: [html, json]
+ui:
+  static_use_hash: true

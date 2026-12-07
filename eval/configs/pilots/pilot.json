@@ -1,0 +1,11 @@
+{
+  "comment": "Pilot: SimpleQA n=50, Haiku 4.5 answers, Sonnet 4.6 judges. Cold in-memory cache per run.",
+  "defaults": {"dataset": "simpleqa", "n": 50, "seed": 7, "model": "haiku45", "judge_model": "sonnet46", "workers": 6},
+  "runs": [
+    {"name": "pilot-sqa-closed-haiku", "mode": "closed"},
+    {"name": "pilot-sqa-wiki-d2-haiku", "providers": ["wikipedia"], "depth": 2},
+    {"name": "pilot-sqa-wiki-d6-haiku", "providers": ["wikipedia"], "depth": 6},
+    {"name": "pilot-sqa-wiki-d10-haiku", "providers": ["wikipedia"], "depth": 10},
+    {"name": "pilot-sqa-searx-d6-haiku", "providers": ["searxng"], "depth": 6}
+  ]
+}

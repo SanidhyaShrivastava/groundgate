@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# downloaded datasets and run artefacts (untrusted / large)
+data/raw/
+data/*.sqlite
+results/runs/
+results/archive/
+# secrets: never commit
+.env
+*.token
+results/*.log
+results/summary.*
+data/*.json
+.env*
+*.pem
+*.key
+results/contract/

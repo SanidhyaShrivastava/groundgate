@@ -1,0 +1,250 @@
+{
+ "comment": "Live check of adaptive depth on FRESH questions: n=150 per dataset sampled with seed 11 from the pool that excludes the seed-7 n=300 sample used in the main runs (and in the offline simulation). The first d10 run of each dataset fetches from Serper (150 credits each); every other run reads the same cached depth-10 responses.",
+ "defaults": {
+  "n": 150,
+  "seed": 11,
+  "exclude_seed": 7,
+  "exclude_n": 300,
+  "judge_model": "sonnet46",
+  "workers": 6,
+  "semantic": false
+ },
+ "runs": [
+  {
+   "name": "sqa11-serper-d10-haiku",
+   "depth": 10,
+   "dataset": "simpleqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-serper-d6-haiku",
+   "depth": 6,
+   "dataset": "simpleqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-serper-d2-haiku",
+   "depth": 2,
+   "dataset": "simpleqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-adapt-6-10-haiku",
+   "mode": "adaptive",
+   "ladder": [
+    6,
+    10
+   ],
+   "dataset": "simpleqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-adapt-2-6-10-haiku",
+   "mode": "adaptive",
+   "ladder": [
+    2,
+    6,
+    10
+   ],
+   "dataset": "simpleqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-serper-d10-novalite",
+   "depth": 10,
+   "dataset": "simpleqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-serper-d6-novalite",
+   "depth": 6,
+   "dataset": "simpleqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-serper-d2-novalite",
+   "depth": 2,
+   "dataset": "simpleqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-adapt-6-10-novalite",
+   "mode": "adaptive",
+   "ladder": [
+    6,
+    10
+   ],
+   "dataset": "simpleqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "sqa11-adapt-2-6-10-novalite",
+   "mode": "adaptive",
+   "ladder": [
+    2,
+    6,
+    10
+   ],
+   "dataset": "simpleqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-sqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-serper-d10-haiku",
+   "depth": 10,
+   "dataset": "hotpotqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-serper-d6-haiku",
+   "depth": 6,
+   "dataset": "hotpotqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-serper-d2-haiku",
+   "depth": 2,
+   "dataset": "hotpotqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-adapt-6-10-haiku",
+   "mode": "adaptive",
+   "ladder": [
+    6,
+    10
+   ],
+   "dataset": "hotpotqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-adapt-2-6-10-haiku",
+   "mode": "adaptive",
+   "ladder": [
+    2,
+    6,
+    10
+   ],
+   "dataset": "hotpotqa",
+   "model": "haiku45",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-serper-d10-novalite",
+   "depth": 10,
+   "dataset": "hotpotqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-serper-d6-novalite",
+   "depth": 6,
+   "dataset": "hotpotqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-serper-d2-novalite",
+   "depth": 2,
+   "dataset": "hotpotqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-adapt-6-10-novalite",
+   "mode": "adaptive",
+   "ladder": [
+    6,
+    10
+   ],
+   "dataset": "hotpotqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  },
+  {
+   "name": "hqa11-adapt-2-6-10-novalite",
+   "mode": "adaptive",
+   "ladder": [
+    2,
+    6,
+    10
+   ],
+   "dataset": "hotpotqa",
+   "model": "nova-lite",
+   "providers": [
+    "serper"
+   ],
+   "cache_path": "data/cache-hqa-serper.sqlite"
+  }
+ ]
+}

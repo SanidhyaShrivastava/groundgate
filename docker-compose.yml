@@ -1,0 +1,9 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    ports: ["127.0.0.1:8888:8080"]      # bound to localhost only
+    volumes: ["./docker/searxng:/etc/searxng"]
+    environment:
+      # provided via scripts/searxng.sh from ~/.config/groundgate/searxng.env (outside the repo)
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?run scripts/searxng.sh (reads the secret from ~/.config/groundgate)}
+    restart: unless-stopped
